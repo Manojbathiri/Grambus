@@ -7,7 +7,7 @@ import jwt from 'jsonwebtoken';
 import QRCode from 'qrcode';
 import { randomUUID, createHash } from 'crypto';
 import { z } from 'zod';
-import { pool } from './db.js';
+import { pool, initializeDatabase } from './db.js';
 import { requireAdmin, requireUser, optionalUser } from './auth.js';
 import { registerAdminRoutes } from './adminRoutes.js';
 
@@ -577,4 +577,5 @@ registerAdminRoutes(app);
 
 app.use((err,_req,res,_next)=>{ console.error(err); res.status(500).json({error:'Unexpected server error'}); });
 const port=process.env.PORT || 5000;
-app.listen(port,()=>console.log(`GramBus API running at http://localhost:${port}`));
+await initializeDatabase();
+app.listen(port,'0.0.0.0',()=>console.log(`GramBus API listening on port ${port}`));

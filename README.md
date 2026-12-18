@@ -92,3 +92,14 @@ For a real deployment, change the frontend base URL to your HTTPS domain and gen
 - Add rate limiting, audit logs, backups, monitoring and HTTPS.
 - Review privacy, security and applicable legal requirements.
 - Provide physical/assisted ticketing for people without smartphones, internet or UPI.
+
+## Deploy on Render
+
+The repository includes a `render.yaml` Blueprint for the Vite frontend, Express API, and PostgreSQL database.
+
+1. Push this repository to GitHub and connect it in the Render dashboard with **New + > Blueprint**.
+2. Select the repository and apply the Blueprint. When prompted, set `ADMIN_EMAIL` and a strong `ADMIN_PASSWORD` for the API service.
+3. Wait for the `grambus-api`, `grambus-web`, and `grambus-db` resources to finish deploying. The API applies `backend/sql/schema.sql` and `backend/sql/seed.sql` at startup.
+4. Open the `grambus-web` URL. The frontend API URL, backend CORS origin, and database connection are wired automatically by the Blueprint.
+
+The Blueprint uses free plans to make it easy to try. Render's free PostgreSQL database expires 30 days after creation, becomes inaccessible, and is deleted after a further 14-day grace period unless upgraded. Upgrade the database to a paid plan before storing data you need to keep. Free web services can also spin down when idle. See [Render's free instance limits](https://render.com/docs/free).

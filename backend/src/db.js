@@ -74,12 +74,24 @@ function createPglitePool() {
 }
 
 let pool;
+let initializeDatabase;
 if (usePglite) {
   pool = createPglitePool();
+  initializeDatabase = async () => {
+    await pool.query('SELECT 1');
+  };
 } else {
   const { Pool } = pg;
   pool = new Pool({ connectionString: dbUrl });
   pool.on('error', (err) => console.error('Unexpected PostgreSQL pool error', err));
+  initializeDatabase = async () => {
+    const sqlDir = path.resolve(__dirname, '..', 'sql');
+    const schemaSql = fs.readFileSync(path.join(sqlDir, 'schema.sql'), 'utf8');
+    const seedSql = fs.readFileSync(path.join(sqlDir, 'seed.sql'), 'utf8');
+    await pool.query(schemaSql);
+    await pool.query(seedSql);
+    console.log('PostgreSQL schema and sample data ready');
+  };
 }
 
-export { pool };
+export { pool, initializeDatabase };

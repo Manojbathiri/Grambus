@@ -1,4 +1,5 @@
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/+$/, '');
+const API = API_URL.endsWith('/api') ? API_URL : `${API_URL}/api`;
 export async function api(path, options={}) {
   const isAdminPath = path.startsWith('/admin') || path === '/tickets/validate';
   const token = isAdminPath
